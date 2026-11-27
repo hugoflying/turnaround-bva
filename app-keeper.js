@@ -534,7 +534,7 @@ function storeAKMetaForTab(meta){
     arrFF:(meta.arrFF|| '').toUpperCase().trim(),
     depFF:(meta.depFF|| '').toUpperCase().trim(),
     pkg:  (meta.pkg  || '') + '',
-    bc:   (meta.bc   || '').toUpperCase().trim(),
+    bc:   pafNorm(meta.bc),
 
     ts: Date.now()
   };
@@ -822,7 +822,7 @@ function _doApplyAKFlight(f, flow, opts = {}){
     if(flow === 'ARR'){
       // ✅ le vol ARR sélectionné DOIT être affiché avant la flèche
       arrFF = (f.fullFlightNumber || f.callsign || '').toUpperCase().trim();
-      bcForStrip = (f.borderControl || '').toUpperCase().trim();
+      bcForStrip = pafNorm(f.borderControl);
 
       if(nextDepUsed){
         depFF = (nextDepUsed.fullFlightNumber || nextDepUsed.callsign || '').toUpperCase().trim();
@@ -833,7 +833,7 @@ function _doApplyAKFlight(f, flow, opts = {}){
 
       if(prevArrUsed){
         arrFF = (prevArrUsed.fullFlightNumber || prevArrUsed.callsign || '').toUpperCase().trim();
-        bcForStrip = (prevArrUsed.borderControl || '').toUpperCase().trim();
+        bcForStrip = pafNorm(prevArrUsed.borderControl);
       }
     }
 

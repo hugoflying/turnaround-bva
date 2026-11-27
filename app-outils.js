@@ -1008,7 +1008,7 @@ function pafValue(){
   try{
     if(!currentTabId) return '';
     const d = JSON.parse(localStorage.getItem('tab-'+currentTabId) || '{}');
-    return (d?.akMeta?.bc || '').toUpperCase().trim();
+    return pafNorm(d?.akMeta?.bc);
   }catch(e){ return ''; }
 }
 function pafGuard(id){

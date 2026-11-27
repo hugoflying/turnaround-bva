@@ -450,7 +450,7 @@ function updateInfoStrip(){
       data = JSON.parse(localStorage.getItem('tab-'+currentTabId) || '{}');
       arrFF  = (data?.akMeta?.arrFF || '').toUpperCase().trim();
       depFF  = (data?.akMeta?.depFF || '').toUpperCase().trim();
-      bcMeta = (data?.akMeta?.bc    || '').toUpperCase().trim();
+      bcMeta = pafNorm(data?.akMeta?.bc);
     }
   }catch(e){}
 

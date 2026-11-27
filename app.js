@@ -1440,3 +1440,12 @@ function timelineSetZoom(z){
   renderTimeline();
   scroller.scrollLeft = prevCenterRatio * scroller.scrollWidth - scroller.clientWidth/2;
 }
+
+/* v3.58 (Hugo) : valeur PAF (borderControl AK) normalisée
+   1 / 2 / 3 → S1 / S2 / S3 · x / X → PAF · sinon valeur en majuscules */
+function pafNorm(v){
+  const s = String(v || '').toUpperCase().trim();
+  if(/^[1-3]$/.test(s)) return 'S' + s;
+  if(s === 'X') return 'PAF';
+  return s;
+}
