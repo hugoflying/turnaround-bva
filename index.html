@@ -4,9 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
 <title>SUIVI PERFORMANCE</title>
-<!-- ===== PWA — iOS standalone ===== -->
+<!-- ===== PWA — iOS standalone =====
+     v3.58.1 : plus de apple-mobile-web-app-status-bar-style (flou/dégradé en haut
+     sur iOS 26, WebKit bug 317153) ; la barre d’état prend la couleur de la page. -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Suivi Perf" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#0B1E4F" />
@@ -22,7 +23,7 @@
 /* Mise a jour forcee : si version.json (lu sans cache) annonce une autre
    version que celle-ci, on vide les caches et on recharge la page.
    A chaque livraison : changer APP_VERSION ici, dans version.json et les ?v=. */
-window.APP_VERSION = '20261127r254';
+window.APP_VERSION = '20261202r255';
 (function(){
   function check(){
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -44,8 +45,8 @@ window.APP_VERSION = '20261127r254';
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') check(); });
 })();
 </script>
-<link rel="stylesheet" href="./fonts/fonts.css?v=20261127r254" />
-<link rel="stylesheet" href="./css/app.css?v=20261127r254" />
+<link rel="stylesheet" href="./fonts/fonts.css?v=20261202r255" />
+<link rel="stylesheet" href="./css/app.css?v=20261202r255" />
 </head>
 <body>
 
@@ -1196,20 +1197,20 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
 
 <!-- Cache-busting : incrementer ?v= a CHAQUE deploiement pour forcer
      les navigateurs (et iOS) a recharger app.js au lieu du cache. -->
-<script src="./edition.js?v=20261127r254"></script>
-<script src="./cfg.js?v=20261127r254"></script>
-<script src="./contacts.js?v=20261127r254"></script>
-<script src="./app.js?v=20261127r254"></script>
-<script src="./app-load.js?v=20261127r254"></script>
-<script src="./app-onglets.js?v=20261127r254"></script>
-<script src="./app-retard.js?v=20261127r254"></script>
-<script src="./app-timeline.js?v=20261127r254"></script>
-<script src="./app-keeper.js?v=20261127r254"></script>
-<script src="./app-outils.js?v=20261127r254"></script>
-<script src="./demo-auto.js?v=20261127r254"></script>
-<script src="./ui.js?v=20261127r254"></script>
-<script src="./tools.js?v=20261127r254"></script>
-<script src="./nightstop.js?v=20261127r254"></script>
-<script src="./dlcodes.js?v=20261127r254"></script>
+<script src="./edition.js?v=20261202r255"></script>
+<script src="./cfg.js?v=20261202r255"></script>
+<script src="./contacts.js?v=20261202r255"></script>
+<script src="./app.js?v=20261202r255"></script>
+<script src="./app-load.js?v=20261202r255"></script>
+<script src="./app-onglets.js?v=20261202r255"></script>
+<script src="./app-retard.js?v=20261202r255"></script>
+<script src="./app-timeline.js?v=20261202r255"></script>
+<script src="./app-keeper.js?v=20261202r255"></script>
+<script src="./app-outils.js?v=20261202r255"></script>
+<script src="./demo-auto.js?v=20261202r255"></script>
+<script src="./ui.js?v=20261202r255"></script>
+<script src="./tools.js?v=20261202r255"></script>
+<script src="./nightstop.js?v=20261202r255"></script>
+<script src="./dlcodes.js?v=20261202r255"></script>
 </body>
 </html>
