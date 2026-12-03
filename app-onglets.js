@@ -130,8 +130,12 @@ function cancelDupFlight(){
 }
 
 function getTabFlightKey(tabId){
+  try{ return flightKeyOfData(JSON.parse(localStorage.getItem('tab-'+tabId) || '{}')); }catch(_){ return null; }
+}
+// v3.59 : même clé calculée sur les données d'un vol (onglet ouvert ou vol fermé gardé 24 h)
+function flightKeyOfData(d){
   try{
-    const d = JSON.parse(localStorage.getItem('tab-'+tabId) || '{}');
+    d = d || {};
     const meta = d?.akMeta;
     if(meta?.id) return akRotKeyFrom(meta.id, meta.linkedId);
     const date = (d.Date||'').replaceAll('-','');

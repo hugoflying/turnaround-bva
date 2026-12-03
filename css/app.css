@@ -1679,3 +1679,28 @@ html.dark .ns-c.on{background:#8FA6FF;border-color:#8FA6FF;color:#0B1E4F}
 /* v3.56.2 (Hugo) : vue compacte, même colonne droite pour tous les vols → EOBT et SOBT › AOBT alignés */
 .rc-row.is-done{grid-template-columns:auto minmax(0,1fr) auto 76px;padding-right:12px}
 .rc-row.is-done .rc-bd{justify-self:start}
+
+/* ===== v3.59 : vols fermés récupérables 24 h (corbeille.js) ===== */
+html[data-edition="keeper"] #volsFermesBtn{display:none}
+#undoToast{position:fixed;left:12px;right:12px;bottom:calc(var(--tabbar-h) + 12px);z-index:20000;max-width:520px;margin:0 auto;background:#111A2B;color:#fff;border-radius:var(--r);padding:10px 10px 10px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);overflow:hidden;animation:sheetUp .2s ease}
+#undoToast .ut-t{flex:1;min-width:0}
+#undoToast b{display:block;font-size:14.5px;font-weight:700}
+#undoToast small{display:block;font-size:12px;opacity:.7}
+#undoToast button{flex:none;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--warn);color:#111;font-weight:800;font-size:14.5px;font-family:inherit}
+#undoToast i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--warn);transform-origin:left;animation:utBar 10s linear forwards}
+@keyframes utBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.vf-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.vf-row:first-child{border-top:0}
+.vf-cie{flex:none;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.vf-x{flex:1;min-width:0}
+.vf-x b{display:block;font-size:15px}
+.vf-x small{display:block;color:var(--muted);font-size:12.5px}
+.vf-rest{flex:none;height:38px;padding:0 12px;border-radius:10px;border:1.5px solid var(--navy);background:var(--surface);color:var(--navy);font-weight:800;font-size:13.5px;font-family:inherit}
+html.dark .vf-rest{border-color:#7F95D8;color:#C9D5FF}
+html.dark .vf-cie{background:#22357A}
+.vf-m{margin:0}
+.ar-msg{margin:0}
+.ar-sum{background:var(--ok-soft);border-radius:10px;padding:10px 12px;display:grid;gap:4px;font-size:14px}
+.ar-sum div{display:flex;justify-content:space-between;gap:10px}
+.ar-sum b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){#undoToast i{animation:none}}

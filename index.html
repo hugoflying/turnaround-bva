@@ -23,7 +23,7 @@
 /* Mise a jour forcee : si version.json (lu sans cache) annonce une autre
    version que celle-ci, on vide les caches et on recharge la page.
    A chaque livraison : changer APP_VERSION ici, dans version.json et les ?v=. */
-window.APP_VERSION = '20261203r256';
+window.APP_VERSION = '20261203r257';
 (function(){
   function check(){
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -45,8 +45,8 @@ window.APP_VERSION = '20261203r256';
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') check(); });
 })();
 </script>
-<link rel="stylesheet" href="./fonts/fonts.css?v=20261203r256" />
-<link rel="stylesheet" href="./css/app.css?v=20261203r256" />
+<link rel="stylesheet" href="./fonts/fonts.css?v=20261203r257" />
+<link rel="stylesheet" href="./css/app.css?v=20261203r257" />
 </head>
 <body>
 
@@ -967,6 +967,26 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
   </div>
 </div>
 
+<!-- v3.59 : vols fermés gardés 24 h (corbeille.js) -->
+<div id="volsFermesModal" class="sheet-modal" style="display:none;" onclick="if(event.target===this)this.style.display='none'">
+  <div class="sheet-card">
+    <div class="sh-head"><h3>Vols fermés</h3></div>
+    <div class="sh-body"><p class="muted vf-m">Gardés 24 h avec toutes leurs saisies, puis effacés.</p><div class="vf-list"></div></div>
+    <div class="sh-foot"><button class="btn btn-ghost" type="button" onclick="document.getElementById('volsFermesModal').style.display='none'">Fermer</button></div>
+  </div>
+</div>
+
+<div id="akResumeModal" class="sheet-modal" style="display:none;">
+  <div class="sheet-card">
+    <div class="sh-head"><h3>Reprendre ce vol ?</h3></div>
+    <div class="sh-body"><p class="muted ar-msg"></p><div class="ar-sum"></div></div>
+    <div class="sh-foot">
+      <button class="btn btn-primary ar-yes" type="button">Reprendre mes saisies</button>
+      <button class="btn btn-ghost ar-no" type="button">Repartir de zéro</button>
+    </div>
+  </div>
+</div>
+
 <div id="clearFieldsModal" class="sheet-modal" style="display:none;">
   <div class="sheet-card">
     <div class="sh-head"><h3>Effacer les données du vol ?</h3></div>
@@ -1066,6 +1086,9 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
     <div class="list">
       <button class="li" type="button" id="annuaireBtn" onclick="closeSettingsMenu(); document.getElementById('annuaireModal').style.display='flex'">
         <svg class="ico"><use href="#i-phone"/></svg><span><b>Annuaire</b><small>Appel direct NAYAK, Sup OPS, PCE…</small></span><span></span>
+      </button>
+      <button class="li" type="button" id="volsFermesBtn" onclick="closeSettingsMenu(); volsFermesOpen()">
+        <svg class="ico"><use href="#i-trash"/></svg><span><b>Vols fermés</b><small>Aucun vol fermé ces dernières 24 h</small></span><span></span>
       </button>
       <button class="li" type="button" id="manuelBtn" onclick="closeSettingsMenu(); location.href='./manuel.html'">
         <svg class="ico"><use href="#i-info"/></svg><span><b>Manuel</b><small>Toutes les fonctions expliquées, avec captures</small></span><span></span>
@@ -1197,20 +1220,21 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
 
 <!-- Cache-busting : incrementer ?v= a CHAQUE deploiement pour forcer
      les navigateurs (et iOS) a recharger app.js au lieu du cache. -->
-<script src="./edition.js?v=20261203r256"></script>
-<script src="./cfg.js?v=20261203r256"></script>
-<script src="./contacts.js?v=20261203r256"></script>
-<script src="./app.js?v=20261203r256"></script>
-<script src="./app-load.js?v=20261203r256"></script>
-<script src="./app-onglets.js?v=20261203r256"></script>
-<script src="./app-retard.js?v=20261203r256"></script>
-<script src="./app-timeline.js?v=20261203r256"></script>
-<script src="./app-keeper.js?v=20261203r256"></script>
-<script src="./app-outils.js?v=20261203r256"></script>
-<script src="./demo-auto.js?v=20261203r256"></script>
-<script src="./ui.js?v=20261203r256"></script>
-<script src="./tools.js?v=20261203r256"></script>
-<script src="./nightstop.js?v=20261203r256"></script>
-<script src="./dlcodes.js?v=20261203r256"></script>
+<script src="./edition.js?v=20261203r257"></script>
+<script src="./cfg.js?v=20261203r257"></script>
+<script src="./contacts.js?v=20261203r257"></script>
+<script src="./app.js?v=20261203r257"></script>
+<script src="./app-load.js?v=20261203r257"></script>
+<script src="./app-onglets.js?v=20261203r257"></script>
+<script src="./app-retard.js?v=20261203r257"></script>
+<script src="./app-timeline.js?v=20261203r257"></script>
+<script src="./app-keeper.js?v=20261203r257"></script>
+<script src="./app-outils.js?v=20261203r257"></script>
+<script src="./demo-auto.js?v=20261203r257"></script>
+<script src="./ui.js?v=20261203r257"></script>
+<script src="./tools.js?v=20261203r257"></script>
+<script src="./corbeille.js?v=20261203r257"></script>
+<script src="./nightstop.js?v=20261203r257"></script>
+<script src="./dlcodes.js?v=20261203r257"></script>
 </body>
 </html>

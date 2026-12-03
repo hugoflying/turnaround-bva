@@ -629,7 +629,7 @@ function clockMin(){
   /* v2.59 · Mode démo : les vols réels sont mis de côté (renommés « demobk: »),
      la démo travaille sur ses propres onglets, « Quitter » remet tout comme avant. */
   const DEMO_BK = 'demobk:';
-  const isTabKey = k => /^(tab-|bnCanvas_|bnMode_)/.test(k) || k === 'flightTabs' || k === 'lastTabId';
+  const isTabKey = k => /^(tab-|bnCanvas_|bnMode_)/.test(k) || k === 'flightTabs' || k === 'lastTabId' || k === 'closedFlights';
   const demoState = () => { try{ return localStorage.getItem('demoMode') || ''; }catch(e){ return ''; } };
   const demoAllowed = () => (window.APP_EDITION || 'demo') === 'demo';
   // v2.87 : l'édition « demo » (testapp) est une démo permanente, plus de mode à activer

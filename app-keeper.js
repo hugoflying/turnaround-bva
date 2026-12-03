@@ -679,6 +679,12 @@ function applyAKFlight(f, flow, opts = {}){
       return;
     }
   }
+  // v3.59 (Hugo, companion) : vol fermé dans les 24 h → proposer de reprendre ses saisies
+  if(!opts.refresh && window.akResumeAsk && window.akResumeAsk(f, flow, () => _applyAKFresh(f, flow, opts))) return;
+  _applyAKFresh(f, flow, opts);
+}
+
+function _applyAKFresh(f, flow, opts = {}){
   _doApplyAKFlight(f, flow, opts);
   // v2.88 : en démo, le vol importé arrive rempli comme un vrai vol
   if(!opts.refresh && window.demoActive && window.demoActive() && window.demoFillImported) window.demoFillImported(f);

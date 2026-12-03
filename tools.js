@@ -134,12 +134,12 @@
       if(gone.length) await tx('readwrite', st => { gone.forEach(id => st.delete(id)); });
     }catch(e){}
   }
-  const openTabs = () => { try{ const t = JSON.parse(localStorage.getItem('flightTabs') || '[]'); return Array.isArray(t) ? t : []; }catch(e){ return []; } };
+  const openTabs = () => { let t = []; try{ t = JSON.parse(localStorage.getItem('flightTabs') || '[]'); if(!Array.isArray(t)) t = []; }catch(e){ t = []; } try{ if(window.closedFlightIds) t = t.concat(window.closedFlightIds()); }catch(e){} return t; };   // v3.59 : photos des vols fermés gardées 24 h
   if(typeof window.deleteTab === 'function'){
     const orig = window.deleteTab;
     window.deleteTab = function(){ const r = orig.apply(this, arguments); dmgPurge(openTabs()); return r; };
   }
-  setTimeout(() => dmgPurge(openTabs()), 3000);
+  setTimeout(() => dmgPurge(openTabs()), 3000);   // corbeille.js est chargé avant ce délai
   document.addEventListener('change', e => {
     const inp = e.target.closest('input[data-dmg]'); if(!inp) return;
     const files = Array.from(inp.files || []); inp.value = '';
