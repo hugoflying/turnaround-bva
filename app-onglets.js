@@ -731,6 +731,15 @@ function generateTimingFields(){
         </div>
       </div>
     </div>
+    <div id="panel-intpaf" class="card mb-3 ev-panel" data-ev="intpaf" style="display:none;">
+      <div class="ev-h"><i style="background:#1d4ed8"></i><b>Intervention PAF</b><button type="button" class="ev-x" onclick="toggleDepExtra('intpaf')" aria-label="Masquer Intervention PAF">×</button></div>
+      <div class="card-content">
+        <div class="grid-auto">
+          <div class="span-6">${fieldHTML('DebutInterventionPAF','Début intervention',false,false,'is-link')}</div>
+          <div class="span-6">${fieldHTML('FinInterventionPAF','Fin intervention',false,false,'is-link')}</div>
+        </div>
+      </div>
+    </div>
     <div id="panel-degivrage" class="card mb-3 ev-panel" data-ev="degivrage" style="display:none;">
       <div class="ev-h"><i style="background:#0ea5e9"></i><b>Dégivrage</b><button type="button" class="ev-x" onclick="toggleDepExtra('degivrage')" aria-label="Masquer Dégivrage">×</button></div>
       <div class="card-content">

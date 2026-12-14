@@ -1381,7 +1381,7 @@ function doValidate() {
   if(t('DebutRepositionnement') || t('FinRepositionnement'))
     body += r('REPOSITIONNEMENT', `${t('DebutRepositionnement')||'--:--'} → ${t('FinRepositionnement')||'--:--'}`);
   [['CLEANING CABINE','DebutCleaningCabine','FinCleaningCabine'],['VIDANGE TOILETTES','DebutVidangeToilettes','FinVidangeToilettes'],
-   ['EAU POTABLE','DebutEauPotable','FinEauPotable'],['DEGIVRAGE','DebutDegivrage','FinDegivrage']].forEach(([lb,a,b])=>{
+   ['EAU POTABLE','DebutEauPotable','FinEauPotable'],['INTERVENTION PAF','DebutInterventionPAF','FinInterventionPAF'],['DEGIVRAGE','DebutDegivrage','FinDegivrage']].forEach(([lb,a,b])=>{
     if(t(a) || t(b)) body += r(lb, `${t(a)||'--:--'} → ${t(b)||'--:--'}`);
   });
   // v3.37 : événements ajoutés dans l'admin (démo)

@@ -130,7 +130,8 @@ const EV_BUILTIN = {
   repositionnement:{ t:'Repositionnement avion', side:'arr', c:'#3273dc', it:[['DebutRepositionnement','Début repositionnement','d'],['FinRepositionnement','Fin repositionnement','f']] },
   cleaning:{ t:'Cleaning cabine', side:'both', c:'#0891b2', it:[['DebutCleaningCabine','Début cleaning','d'],['FinCleaningCabine','Fin cleaning','f']] },
   vidange:{ t:'Vidange toilettes', side:'both', c:'#78716c', it:[['DebutVidangeToilettes','Début vidange','d'],['FinVidangeToilettes','Fin vidange','f']] },
-  eau:{ t:'Eau potable', side:'both', c:'#2563eb', it:[['DebutEauPotable','Début eau potable','d'],['FinEauPotable','Fin eau potable','f']] }
+  eau:{ t:'Eau potable', side:'both', c:'#2563eb', it:[['DebutEauPotable','Début eau potable','d'],['FinEauPotable','Fin eau potable','f']] },
+  intpaf:{ t:'Intervention PAF', side:'both', c:'#1d4ed8', it:[['DebutInterventionPAF','Début intervention PAF','d'],['FinInterventionPAF','Fin intervention PAF','f']] }
 };
 // Réglages de l'admin sur un événement de l'app : { t: nom, c: couleur, cies: [FR, RK] } ; nom d'une action : CFG.lbl[champ]
 function cfgEvEdit(k){ const m = window.CFG && window.CFG.evEdit; return (m && m[k]) || null; }

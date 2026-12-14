@@ -335,7 +335,7 @@ function collectTimelineData(){
     if(t!=null) fixedPoints.push({label, t, cls:'tl--std'});
   });
   // Autres heures d'événements (début seul compris) : elles élargissent la fenêtre
-  ['ConnexionAgentCasque','AnnonceINAD','ArriveeINAD','AppelNayak','ArriveeNayak','DepartNayak','RechercheBagDebut','RechercheBagFin','PremierScanne',
+  ['ConnexionAgentCasque','AnnonceINAD','ArriveeINAD','AppelNayak','ArriveeNayak','DepartNayak','RechercheBagDebut','RechercheBagFin','PremierScanne','DebutInterventionPAF',
    'DebutDechargementBagages','DebutRepositionnement','DebutChargementBagages','DebutComptageBagages'].forEach(id=>{
     const t = parseHHMM(document.getElementById(id)?.value || '');
     if(t!=null) fixedPoints.push({label:id, t, cls:'tl--ev'});
@@ -387,6 +387,7 @@ function collectTimelineData(){
     {label:'Cleaning cabine', pair:getPairWindow('DebutCleaningCabine','FinCleaningCabine'), cls:'tl--std', color:'#0891b2'},
     {label:'Vidange toilettes', pair:getPairWindow('DebutVidangeToilettes','FinVidangeToilettes'), cls:'tl--std', color:'#78716c'},
     {label:'Eau potable', pair:getPairWindow('DebutEauPotable','FinEauPotable'), cls:'tl--std', color:'#2563eb'},
+    {label:'Intervention PAF', pair:getPairWindow('DebutInterventionPAF','FinInterventionPAF'), cls:'tl--std', color:'#1d4ed8'},
     {label:'Dégivrage', pair:getPairWindow('DebutDegivrage','FinDegivrage'), cls:'tl--std', color:'#0ea5e9'},
   ];
 
@@ -581,6 +582,7 @@ function renderTimeline(){
     ['Cleaning cabine',  'DebutCleaningCabine',      'FinCleaningCabine'],
     ['Vidange toilettes','DebutVidangeToilettes',    'FinVidangeToilettes'],
     ['Eau potable',      'DebutEauPotable',          'FinEauPotable'],
+    ['Intervention PAF', 'DebutInterventionPAF',     'FinInterventionPAF'],
     ['Dégivrage',        'DebutDegivrage',           'FinDegivrage'],
   ];
   const EV_POINTS = [

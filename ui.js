@@ -219,6 +219,7 @@ function clockMin(){
     { k:'cleaning',  side:'both', t:'Cleaning cabine',   d:'Début et fin du cleaning',        c:'#0891b2' },
     { k:'vidange',   side:'both', t:'Vidange toilettes', d:'Début et fin de la vidange',      c:'#78716c' },
     { k:'eau',       side:'both', t:'Eau potable',       d:'Début et fin du plein d’eau',     c:'#2563eb' },
+    { k:'intpaf',    side:'both', t:'Intervention PAF',  d:'Début et fin de l’intervention PAF', c:'#1d4ed8' },   // v3.60 (Hugo)
     { k:'degivrage', t:'Dégivrage', d:'Début et fin du dégivrage', c:'#0ea5e9' }
   ];
   // v3.47 : nom, couleur et compagnies des événements de l'app réglés dans l'admin (démo)
@@ -274,7 +275,7 @@ function clockMin(){
     chargement:['DebutChargementBagages','FinChargementBagages'], comptage:['DebutComptageBagages','FinComptageBagages'],
     'recherche-bag':['RechercheBagDebut','RechercheBagFin'], gpu:['ArriveeNayak','DepartNayak'], scan:['PremierScanne','DernierScanne'],
     cleaning:['DebutCleaningCabine','FinCleaningCabine'], vidange:['DebutVidangeToilettes','FinVidangeToilettes'],
-    eau:['DebutEauPotable','FinEauPotable'], degivrage:['DebutDegivrage','FinDegivrage']
+    eau:['DebutEauPotable','FinEauPotable'], intpaf:['DebutInterventionPAF','FinInterventionPAF'], degivrage:['DebutDegivrage','FinDegivrage']
   };
   if(typeof cfgEvents === 'function') cfgEvents().forEach(e => { const p = cfgEvSplit(e).pairs[0]; if(p) EV_PAIRS['cx-' + e.id] = [p[0].f, p[1].f]; });
   function syncEvDurations(){
