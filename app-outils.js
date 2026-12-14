@@ -418,42 +418,7 @@ function confirmCloseAll() {
 
 
 function getAutoLDMMode(){
-  const premierEmb  = (document.getElementById('AvionPremierEmbarque')?.value || '').trim();
-  const premierDeb  = (document.getElementById('PremierDebarque')?.value || '').trim();
-  const aibtVal     = (document.getElementById('AIBT')?.value || '').trim();
-
-  // 1. Premier Embarqué renseigné → FINAL
-  if(premierEmb) return 'final';
-
-  // 2. Pas d'AIBT → PREVI par défaut
-  const aibt = parseHHMM(aibtVal);
-  if(aibt == null) return 'previ';
-
-  const now = getNowMinutes().mins;
-
-  // Calculer la borne : PremierDebarque + 7min (si renseigné)
-  const deb = parseHHMM(premierDeb);
-  let debPlus7 = null;
-  if(deb != null){
-    debPlus7 = (deb + 7) % 1440;
-  }
-
-  // Savoir où on en est par rapport à AIBT
-  let diffAibt = now - aibt;
-  if(diffAibt < -720) diffAibt += 1440;
-  if(diffAibt >  720) diffAibt -= 1440;
-
-  if(diffAibt < 0) return 'previ'; // avant AIBT → PREVI
-
-  // Si PremierDebarque+7min atteint → PREVI
-  if(debPlus7 != null){
-    let diffDeb = now - debPlus7;
-    if(diffDeb < -720) diffDeb += 1440;
-    if(diffDeb >  720) diffDeb -= 1440;
-    if(diffDeb >= 0) return 'previ';
-  }
-
-  // Entre AIBT et PremierDebarque+7min → ARR
+  // v3.63 (Hugo) : plus d'ouverture automatique de FINAL, LOAD s'ouvre toujours sur ARR · PRÉVI
   return 'arr';
 }
 
