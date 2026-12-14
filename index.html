@@ -23,7 +23,7 @@
 /* Mise a jour forcee : si version.json (lu sans cache) annonce une autre
    version que celle-ci, on vide les caches et on recharge la page.
    A chaque livraison : changer APP_VERSION ici, dans version.json et les ?v=. */
-window.APP_VERSION = '20261214r258';
+window.APP_VERSION = '20261214r259';
 (function(){
   function check(){
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -45,8 +45,8 @@ window.APP_VERSION = '20261214r258';
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') check(); });
 })();
 </script>
-<link rel="stylesheet" href="./fonts/fonts.css?v=20261214r258" />
-<link rel="stylesheet" href="./css/app.css?v=20261214r258" />
+<link rel="stylesheet" href="./fonts/fonts.css?v=20261214r259" />
+<link rel="stylesheet" href="./css/app.css?v=20261214r259" />
 </head>
 <body>
 
@@ -180,9 +180,7 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
     <!-- ✅ 4 onglets : ARR / PREVI / FINAL / FUEL -->
     <div class="lm-seg">
       <button id="ldmTabArr" class="button is-small is-active" type="button"
-              onclick="ldmSwitch('arr')">ARR</button>
-      <button id="ldmTabPrevi" class="button is-small" type="button"
-              onclick="ldmSwitch('previ')">PREVI</button>
+              onclick="ldmSwitch('arr')">ARR · PRÉVI</button>
       <button id="ldmTabFinal" class="button is-small" type="button"
               onclick="ldmSwitch('final')">FINAL</button>
       <button id="ldmTabFuel" class="button is-small" type="button"
@@ -194,9 +192,11 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
 
   <div class="ldm-body">
 
-    <!-- ===== LOAD ARR ===== -->
+    <!-- ===== LOAD ARR · PRÉVI (v3.61 : un seul onglet, Hugo variante 1) ===== -->
     <section class="ldm-card ldm-arr" id="ldmArr">
       <div class="ldm-grid">
+      <div class="ld-sec ld-sec-arr">
+        <div class="ld-sec-band"><svg class="ico ld-sec-ic" style="transform:rotate(135deg)"><use href="#i-plane"/></svg><span>ARRIVÉE</span><em id="ldSecFrom"></em></div>
         <div class="ld-row-4">
           <div class="ld-stat"><span class="ld-stat-label">PAX</span><input class="ldm-in" id="ArrPAX_MAIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="digitsOnly(this)"></div>
           <div class="ld-stat"><span class="ld-stat-label">+ INF</span><input class="ldm-in" id="ArrPAX_INF" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" oninput="digitsOnly(this)"></div>
@@ -204,22 +204,20 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
           <div class="ld-stat"><span class="ld-stat-label">POIDS</span><input class="ldm-in" id="ArrPOIDS" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" oninput="digitsOnly(this)"></div>
         </div>
         <div class="field">
-          <label class="label">SI</label>
+          <label class="label">SI ARRIVÉE</label>
           <textarea class="textarea si-uppercase ldm-ta" id="ArrSI"></textarea>
         </div>
       </div>
-    </section>
 
-    <!-- ===== LOAD PREVI ===== -->
-    <section class="ldm-card ldm-previ" id="ldmPrevi" style="display:none;">
-      <div class="ldm-grid">
-
+      <div class="ld-sec ld-sec-dep">
+        <div class="ld-sec-band"><svg class="ico ld-sec-ic" style="transform:rotate(45deg)"><use href="#i-plane"/></svg><span>PRÉVI DÉPART</span><em id="ldSecTo"></em></div>
         <!-- PREVI FR/RK -->
         <div id="previFRRK">
-          <div class="ld-row-3">
+          <div class="ld-row-4">
             <div class="ld-stat"><span class="ld-stat-label">PAX</span><input class="ldm-in" id="PreviPAX_MAIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="digitsOnly(this); updatePreviTOB_FRRK()"></div>
             <div class="ld-stat"><span class="ld-stat-label">+ INF</span><input class="ldm-in" id="PreviPAX_INF" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" oninput="digitsOnly(this); updatePreviTOB_FRRK()"></div>
             <div class="ld-stat"><span class="ld-stat-label">BAGS</span><input class="ldm-in" id="PreviBAGS" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="digitsOnly(this); updateHBagsValidity('previ')"></div>
+            <div class="ld-stat"><span class="ld-stat-label">POIDS</span><input class="ldm-in" id="PreviPOIDS" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" oninput="digitsOnly(this)"></div>
           </div>
           <div class="ld-tob ld-hero">
             <div class="ld-hero-top"><span class="ld-tob-label">TOB PRÉVI</span></div>
@@ -246,7 +244,7 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
         </div>
 
         <div class="field">
-          <label class="label">SI</label>
+          <label class="label">SI DÉPART</label>
           <textarea class="textarea si-uppercase ldm-ta" id="PreviSI"></textarea>
         </div>
 
@@ -254,7 +252,7 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
           <div class="ld-stat"><span class="ld-stat-label">POUSSETTES PORTE</span><input class="ldm-in" id="PreviPoussettesPorte" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" oninput="digitsOnly(this)"></div>
           <div class="ld-stat"><span class="ld-stat-label">POUSSETTES CBS</span><input class="ldm-in" id="PreviPoussettesCBS" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" oninput="digitsOnly(this)"></div>
         </div>
-
+      </div>
       </div>
     </section>
 
@@ -328,7 +326,7 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
 
         <!-- SI -->
         <div class="field">
-          <label class="label">SI</label>
+          <label class="label">SI DÉPART</label>
           <textarea class="textarea si-uppercase ldm-ta" id="FinalSI"></textarea>
         </div>
 
@@ -1220,21 +1218,21 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
 
 <!-- Cache-busting : incrementer ?v= a CHAQUE deploiement pour forcer
      les navigateurs (et iOS) a recharger app.js au lieu du cache. -->
-<script src="./edition.js?v=20261214r258"></script>
-<script src="./cfg.js?v=20261214r258"></script>
-<script src="./contacts.js?v=20261214r258"></script>
-<script src="./app.js?v=20261214r258"></script>
-<script src="./app-load.js?v=20261214r258"></script>
-<script src="./app-onglets.js?v=20261214r258"></script>
-<script src="./app-retard.js?v=20261214r258"></script>
-<script src="./app-timeline.js?v=20261214r258"></script>
-<script src="./app-keeper.js?v=20261214r258"></script>
-<script src="./app-outils.js?v=20261214r258"></script>
-<script src="./demo-auto.js?v=20261214r258"></script>
-<script src="./ui.js?v=20261214r258"></script>
-<script src="./tools.js?v=20261214r258"></script>
-<script src="./corbeille.js?v=20261214r258"></script>
-<script src="./nightstop.js?v=20261214r258"></script>
-<script src="./dlcodes.js?v=20261214r258"></script>
+<script src="./edition.js?v=20261214r259"></script>
+<script src="./cfg.js?v=20261214r259"></script>
+<script src="./contacts.js?v=20261214r259"></script>
+<script src="./app.js?v=20261214r259"></script>
+<script src="./app-load.js?v=20261214r259"></script>
+<script src="./app-onglets.js?v=20261214r259"></script>
+<script src="./app-retard.js?v=20261214r259"></script>
+<script src="./app-timeline.js?v=20261214r259"></script>
+<script src="./app-keeper.js?v=20261214r259"></script>
+<script src="./app-outils.js?v=20261214r259"></script>
+<script src="./demo-auto.js?v=20261214r259"></script>
+<script src="./ui.js?v=20261214r259"></script>
+<script src="./tools.js?v=20261214r259"></script>
+<script src="./corbeille.js?v=20261214r259"></script>
+<script src="./nightstop.js?v=20261214r259"></script>
+<script src="./dlcodes.js?v=20261214r259"></script>
 </body>
 </html>

@@ -343,7 +343,7 @@ function clockMin(){
   }
   /* v2.38 : un seul swipe qui enchaîne tout l'onglet vol :
      Vol → Arrivée → Départ → Timeline → Load ARR → PREVI → FINAL → FUEL → Retard → Notes */
-  const FLOW = ['vols','vol','timing:arr','timing:dep','timing:tl','load:arr','load:previ','load:final','load:fuel','retard','notes'];
+  const FLOW = ['vols','vol','timing:arr','timing:dep','timing:tl','load:arr','load:final','load:fuel','retard','notes'];
   function flowCur(){
     if(ldmIsOpen()) return 'load:' + ((typeof _ldmMode !== 'undefined' && LDM.includes(_ldmMode)) ? _ldmMode : 'arr');
     const p = document.body.dataset.panel;
@@ -1019,8 +1019,8 @@ function clockMin(){
   }
 
   /* ===== LOAD : swipe ARR ⇄ PREVI ⇄ FINAL ⇄ FUEL ===== */
-  const LDM = ['arr','previ','final','fuel'];
-  const LDM_EL = { arr:'ldmArr', previ:'ldmPrevi', final:'ldmFinal', fuel:'ldmFuel' };
+  const LDM = ['arr','final','fuel'];  // v3.61 : PRÉVI est dans l'onglet ARR
+  const LDM_EL = { arr:'ldmArr', final:'ldmFinal', fuel:'ldmFuel' };
   function initLdmSwipe(){
     const m = document.getElementById('ldmModal');
     if(!m) return;
@@ -1077,6 +1077,26 @@ function clockMin(){
     }
   }
   window.syncArrBags = syncArrBags;
+
+  // v3.61 (Hugo) : SI DÉPART (onglet ARR · PRÉVI) et SI de FINAL = un seul et même champ
+  function siDepMirror(fromId){
+    const a = document.getElementById(fromId), b = document.getElementById(fromId === 'PreviSI' ? 'FinalSI' : 'PreviSI');
+    if(a && b && b.value !== a.value) b.value = a.value;
+  }
+  function siDepMerge(){
+    const p = document.getElementById('PreviSI'), f = document.getElementById('FinalSI'); if(!p || !f) return;
+    const pv = p.value.trim(), fv = f.value.trim();
+    let m = fv || pv;
+    if(pv && fv && pv !== fv) m = fv.includes(pv) ? fv : (pv.includes(fv) ? pv : pv + '\n' + fv);
+    if(p.value !== m) p.value = m;
+    if(f.value !== m) f.value = m;
+  }
+  window.siDepMerge = siDepMerge;
+  document.addEventListener('input', e => { const id = e.target && e.target.id; if(id === 'PreviSI' || id === 'FinalSI') siDepMirror(id); });
+  ['loadTabData'].forEach(fn => {
+    const orig = window[fn]; if(typeof orig !== 'function') return;
+    window[fn] = function(){ const r = orig.apply(this, arguments); siDepMerge(); return r; };
+  });
   document.addEventListener('input', e => { if(e.target && (e.target.id === 'ArrPOIDS' || e.target.id === 'Cie')) syncArrBags(); });
 
   // v3.48 (Hugo, option C, sans la phrase de rappel) : SNY à bord lus dans les notes, zone de chaque siège, total par zone
@@ -1105,7 +1125,7 @@ function clockMin(){
       setDelta('FinalCHILD', null);
       setDelta('FinalINFANT', ldInt('PreviPAX_INF'));
       setDelta('FinalBAGS', ldInt('PreviBAGS'));
-      setDelta('FinalPOIDS', null);
+      setDelta('FinalPOIDS', ldInt('PreviPOIDS'));
       ['FinalMALE','FinalFEMALE'].forEach(id => setDelta(id, null));
     } else {
       setDelta('FinalMALE', ldInt('PreviMALE')); setDelta('FinalFEMALE', ldInt('PreviFEMALE'));

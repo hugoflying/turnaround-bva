@@ -264,10 +264,11 @@ const S = [
 <li>à la <b>fermeture porte</b> (salles 2 et 3) : les contrôles PAF aux arrivées sont-ils terminés ?</li></ul>
 <p>Salle 1 : pas de question. <span class="k">Annuler</span> laisse la case vide. La salle est visible dans le bandeau et la fiche du vol (PAF S2…).</p>`],
 // ───────── Load
-['Onglet Load','load-arr','ARR : load arrivée',[I('load-arr','Load ARR')],`
-<p>Les pax, bébés, bags et poids bags de l'arrivée, et les SI (fauteuils roulants, UMNR…). Le poids bags se calcule depuis le nombre de bags (13 kg FR/RK, 15 kg autres) et se corrige à la main.</p>`],
-['Onglet Load','load-previ','PREVI : prévisionnel',[I('load-previ','Load PREVI')],`
-<p>Pax, bébés et bags prévus, avec le <b>TOB PRÉVI</b> calculé (pax + bébés). Hors FR/RK : hommes, femmes, enfants, bébés, bags et poids. Plus les SI et les poussettes (porte, CBS).</p>`],
+['Onglet Load','load-arr','ARR · PRÉVI : arrivée et prévi départ',[I('load-arr','Load ARR · PRÉVI')],`
+<p>Un seul onglet en deux blocs. Le bloc <b>ARRIVÉE</b> (bandeau gris, provenance à droite) : pax, bébés, bags et poids bags de l'arrivée, et le <b>SI ARRIVÉE</b> (fauteuils roulants, UMNR…). Le poids bags se calcule depuis le nombre de bags (13 kg FR/RK, 15 kg autres) et se corrige à la main.</p>`],
+['Onglet Load','load-previ','PRÉVI DÉPART',[],`
+<p>Le bloc <b>PRÉVI DÉPART</b> (bandeau marine, destination à droite) : pax, bébés, bags et poids prévus. Hors FR/RK : hommes, femmes, enfants, bébés, bags et poids. Le TOB prévi est calculé et sert de comparaison dans FINAL.</p>
+<p>Le <b>SI DÉPART</b> est le même champ que le SI de FINAL : ce qui est écrit d'un côté apparaît de l'autre. En dessous, les poussettes (porte, CBS).</p>`],
 ['Onglet Load','final','FINAL : load final',[I('load-final','eLID'),I('load-final-paper','Paper LID et guide')],`
 <p>Le <b>TOB FINAL</b> en grand, comparé au prévi (écart en couleur).</p>
 <ul><li><b>FR/RK, eLID</b> (par défaut) : ADULT+CHILD dans une seule case, INFANT, BAGS, POIDS, GB. Pas de zones.</li>

@@ -750,7 +750,7 @@ function _doApplyAKFlight(f, flow, opts = {}){
 
       const siDep = akBuildSI(f, true, { includeDL:false });
       mergeSIFromAK('PreviSI', siDep);
-      mergeSIFromAK('FinalSI', siDep);
+      mergeSIFromAK('FinalSI', siDep); window.siDepMerge?.();
 
       const prevArr = findLinkedArrForDep(f); // (déjà filtré "même jour" chez toi)
       if(prevArr){
@@ -816,7 +816,7 @@ function _doApplyAKFlight(f, flow, opts = {}){
 
         const siDep = akBuildSI(nextDep, true, { includeDL:false });
         mergeSIFromAK('PreviSI', siDep);
-        mergeSIFromAK('FinalSI', siDep);
+        mergeSIFromAK('FinalSI', siDep); window.siDepMerge?.();
       }
     }
 
@@ -1425,7 +1425,7 @@ function doValidate() {
     body += s();
     if(t('ArriveeINAD')) body += r('INAD / NAYAK', t('ArriveeINAD'));
     if(v('ArrSI'))       body += r('SI (ARR)',      v('ArrSI'));
-    if(v('PreviSI'))     body += r('SI (PREVI)',    v('PreviSI'));
+    if(v('PreviSI'))     body += r('SI (DÉPART)',  v('PreviSI'));
   }
 
   // ── LOAD FINAL ────────────────────────────────────────────────────────────
@@ -1468,7 +1468,7 @@ function doValidate() {
     body += br();
     if(v('CommChiffresPorte')) body += r('COMM. CHIFFRES PORTE', v('CommChiffresPorte'));
     if(v('CommChargementPiste')) body += r('COMM. CHARGEMENT PISTE', v('CommChargementPiste'));
-    if(v('FinalSI'))           body += r('SI (FINAL)', v('FinalSI'));
+    if(v('FinalSI') && v('FinalSI') !== v('PreviSI')) body += r('SI (FINAL)', v('FinalSI'));
   }
 
   // ── RETARDS ───────────────────────────────────────────────────────────────

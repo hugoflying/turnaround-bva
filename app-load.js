@@ -58,7 +58,12 @@ function closeLDM(){
 }
 
 function ldmSwitch(mode){
+  // v3.61 (Hugo) : PRÉVI regroupé avec ARR dans un seul onglet
+  if(mode === 'previ') mode = 'arr';
   _ldmMode = mode;
+  const _sf = document.getElementById('ldSecFrom'), _st = document.getElementById('ldSecTo');
+  if(_sf) _sf.textContent = (document.getElementById('From')?.value || '').toUpperCase();
+  if(_st) _st.textContent = (document.getElementById('To')?.value || '').toUpperCase();
 
   const sArr   = document.getElementById('ldmArr');
   const sPrevi = document.getElementById('ldmPrevi');
@@ -84,7 +89,7 @@ function ldmSwitch(mode){
   const hint = document.getElementById('ldmHint');
   if(hint){
     hint.textContent =
-      (mode === 'arr')   ? 'ARRIVÉE' :
+      (mode === 'arr')   ? 'ARR · PRÉVI' :
       (mode === 'previ') ? 'PREVI' :
       (mode === 'final') ? 'FINAL' :
       'FUEL';
