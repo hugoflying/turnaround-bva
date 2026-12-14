@@ -1728,3 +1728,8 @@ html.dark #ldmArr .ld-sec-arr .ld-sec-band{color:var(--fg)}
 #ldmArr .ld-sec .ld-hero{display:none!important}
 #ldmArr .ld-sec #previOTHER .ld-row-2{margin-top:6px}
 #ldmArr .ld-sec .ld-stat.is-approx .ld-stat-label::after{content:none}
+
+/* v3.62 (Hugo) : chiffres PRÉVI et poussettes seulement dans la version sans Keeper (bva) */
+html:not([data-edition="bva"]) #ldmArr .ld-sec-dep #previFRRK,
+html:not([data-edition="bva"]) #ldmArr .ld-sec-dep #previOTHER,
+html:not([data-edition="bva"]) #ldmArr .ld-sec-dep > .ld-row-2{display:none!important}

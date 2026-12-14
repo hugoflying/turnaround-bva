@@ -1119,8 +1119,12 @@ function clockMin(){
     syncArrBags();
     const cie = val('Cie').toUpperCase(), frrk = cie === 'FR' || cie === 'RK';
     const elid = frrk && (typeof isELID === 'function') && isELID();
+    // v3.62 (Hugo) : chiffres PRÉVI seulement dans la version sans Keeper → pas d'écarts ailleurs
+    const pvOn = document.documentElement.dataset.edition === 'bva';
     // Écarts par tuile
-    if(frrk){
+    if(!pvOn){
+      ['FinalADULT','FinalCHILD','FinalINFANT','FinalBAGS','FinalPOIDS','FinalMALE','FinalFEMALE'].forEach(id => setDelta(id, null));
+    } else if(frrk){
       setDelta('FinalADULT', elid ? ldInt('PreviPAX_MAIN') : null);
       setDelta('FinalCHILD', null);
       setDelta('FinalINFANT', ldInt('PreviPAX_INF'));
@@ -1136,7 +1140,7 @@ function clockMin(){
     // TOB FINAL comparé au TOB PRÉVI
     const cmp = document.getElementById('ldFinalCmp');
     if(cmp){
-      const pv = val(frrk ? 'PreviTOB_FRRK' : 'PreviTOB'), fv = val('FinalTOB');
+      const pv = pvOn ? val(frrk ? 'PreviTOB_FRRK' : 'PreviTOB') : '', fv = val('FinalTOB');
       if(!pv){ cmp.innerHTML = ''; }
       else {
         const a = parseInt(fv, 10), b = parseInt(pv, 10);
