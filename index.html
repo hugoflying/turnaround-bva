@@ -23,7 +23,7 @@
 /* Mise a jour forcee : si version.json (lu sans cache) annonce une autre
    version que celle-ci, on vide les caches et on recharge la page.
    A chaque livraison : changer APP_VERSION ici, dans version.json et les ?v=. */
-window.APP_VERSION = '20261214r260';
+window.APP_VERSION = '20261214r261';
 (function(){
   function check(){
     fetch('./version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -45,8 +45,8 @@ window.APP_VERSION = '20261214r260';
   document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') check(); });
 })();
 </script>
-<link rel="stylesheet" href="./fonts/fonts.css?v=20261214r260" />
-<link rel="stylesheet" href="./css/app.css?v=20261214r260" />
+<link rel="stylesheet" href="./fonts/fonts.css?v=20261214r261" />
+<link rel="stylesheet" href="./css/app.css?v=20261214r261" />
 </head>
 <body>
 
@@ -196,7 +196,7 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
     <section class="ldm-card ldm-arr" id="ldmArr">
       <div class="ldm-grid">
       <div class="ld-sec ld-sec-arr">
-        <div class="ld-sec-band"><svg class="ico ld-sec-ic" style="transform:rotate(135deg)"><use href="#i-plane"/></svg><span>ARRIVÉE</span><em id="ldSecFrom"></em></div>
+        <div class="ld-sec-band"><span>ARRIVÉE</span><em id="ldSecFrom"></em></div>
         <div class="ld-row-4">
           <div class="ld-stat"><span class="ld-stat-label">PAX</span><input class="ldm-in" id="ArrPAX_MAIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="digitsOnly(this)"></div>
           <div class="ld-stat"><span class="ld-stat-label">+ INF</span><input class="ldm-in" id="ArrPAX_INF" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" oninput="digitsOnly(this)"></div>
@@ -210,7 +210,7 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
       </div>
 
       <div class="ld-sec ld-sec-dep">
-        <div class="ld-sec-band"><svg class="ico ld-sec-ic" style="transform:rotate(45deg)"><use href="#i-plane"/></svg><span>PRÉVI DÉPART</span><em id="ldSecTo"></em></div>
+        <div class="ld-sec-band"><span>PRÉVI DÉPART</span><em id="ldSecTo"></em></div>
         <!-- PREVI FR/RK -->
         <div id="previFRRK">
           <div class="ld-row-4">
@@ -1218,21 +1218,21 @@ function digitsOnly(el){ el.value = (el.value || '').replace(/[^0-9]/g, ''); }
 
 <!-- Cache-busting : incrementer ?v= a CHAQUE deploiement pour forcer
      les navigateurs (et iOS) a recharger app.js au lieu du cache. -->
-<script src="./edition.js?v=20261214r260"></script>
-<script src="./cfg.js?v=20261214r260"></script>
-<script src="./contacts.js?v=20261214r260"></script>
-<script src="./app.js?v=20261214r260"></script>
-<script src="./app-load.js?v=20261214r260"></script>
-<script src="./app-onglets.js?v=20261214r260"></script>
-<script src="./app-retard.js?v=20261214r260"></script>
-<script src="./app-timeline.js?v=20261214r260"></script>
-<script src="./app-keeper.js?v=20261214r260"></script>
-<script src="./app-outils.js?v=20261214r260"></script>
-<script src="./demo-auto.js?v=20261214r260"></script>
-<script src="./ui.js?v=20261214r260"></script>
-<script src="./tools.js?v=20261214r260"></script>
-<script src="./corbeille.js?v=20261214r260"></script>
-<script src="./nightstop.js?v=20261214r260"></script>
-<script src="./dlcodes.js?v=20261214r260"></script>
+<script src="./edition.js?v=20261214r261"></script>
+<script src="./cfg.js?v=20261214r261"></script>
+<script src="./contacts.js?v=20261214r261"></script>
+<script src="./app.js?v=20261214r261"></script>
+<script src="./app-load.js?v=20261214r261"></script>
+<script src="./app-onglets.js?v=20261214r261"></script>
+<script src="./app-retard.js?v=20261214r261"></script>
+<script src="./app-timeline.js?v=20261214r261"></script>
+<script src="./app-keeper.js?v=20261214r261"></script>
+<script src="./app-outils.js?v=20261214r261"></script>
+<script src="./demo-auto.js?v=20261214r261"></script>
+<script src="./ui.js?v=20261214r261"></script>
+<script src="./tools.js?v=20261214r261"></script>
+<script src="./corbeille.js?v=20261214r261"></script>
+<script src="./nightstop.js?v=20261214r261"></script>
+<script src="./dlcodes.js?v=20261214r261"></script>
 </body>
 </html>

@@ -1733,3 +1733,7 @@ html.dark #ldmArr .ld-sec-arr .ld-sec-band{color:var(--fg)}
 html:not([data-edition="bva"]) #ldmArr .ld-sec-dep #previFRRK,
 html:not([data-edition="bva"]) #ldmArr .ld-sec-dep #previOTHER,
 html:not([data-edition="bva"]) #ldmArr .ld-sec-dep > .ld-row-2{display:none!important}
+
+/* v3.62.1 (Hugo) : écart réduit entre ARRIVÉE et PRÉVI DÉPART */
+#ldmArr .ld-sec{margin-bottom:0}
+#ldmArr .ld-sec-band .ld-sec-ic{display:none}
